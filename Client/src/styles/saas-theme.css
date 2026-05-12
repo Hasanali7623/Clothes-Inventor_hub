@@ -1,0 +1,811 @@
+/* ============================================================
+   SAAS THEME - Premium Design System
+   ClothesInv Pro Enterprise
+   ============================================================ */
+
+/* ── Design Tokens ── */
+:root {
+  --brand-50:  #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+
+  --surface:      #f5f6fa;
+  --surface-card: #ffffff;
+  --border:       #e8eaf0;
+  --border-soft:  #f0f2f7;
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  --sidebar-bg:    #0f172a;
+  --sidebar-hover: rgba(255,255,255,0.06);
+  --sidebar-active-bg: rgba(99,102,241,0.18);
+  --sidebar-active-border: #6366f1;
+  --sidebar-text:  #94a3b8;
+  --sidebar-text-active: #ffffff;
+
+  --header-bg: #ffffff;
+
+  --radius-card: 16px;
+  --radius-btn:  10px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-brand: 0 8px 24px rgba(99,102,241,0.25);
+}
+
+/* Dark Mode Overrides */
+[data-theme='dark'] {
+  --surface:      #0b0e14;
+  --surface-card: #151921;
+  --border:       #262d3d;
+  --border-soft:  #1d2433;
+
+  --text-primary:   #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted:     #64748b;
+
+  --header-bg: #151921;
+  
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* ── Global Reset ── */
+* { box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--surface);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   SIDEBAR  — Dark Premium
+   ============================================================ */
+.sidebar {
+  background: var(--sidebar-bg) !important;
+  border-right: none !important;
+  width: 268px !important;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.15) !important;
+}
+
+.sidebar-logo-area {
+  padding: 1.75rem 1.5rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-logo-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.35);
+  flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.65rem;
+  color: rgba(148,163,184,0.7);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Group Labels */
+.sidebar-group-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(148,163,184,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Nav Links */
+.nav-link, .nav-link-active {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  padding: 0.625rem 1rem !important;
+  border-radius: 10px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: all 0.18s ease !important;
+  color: var(--sidebar-text) !important;
+  border: 1px solid transparent !important;
+  margin-bottom: 1px;
+}
+
+.nav-link:hover {
+  background: var(--sidebar-hover) !important;
+  color: rgba(255,255,255,0.9) !important;
+}
+
+.nav-link-active {
+  background: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-text-active) !important;
+  border-color: rgba(99,102,241,0.3) !important;
+  font-weight: 600 !important;
+}
+
+.nav-link .nav-icon,
+.nav-link-active .nav-icon {
+  flex-shrink: 0;
+}
+
+/* Logout btn */
+.sidebar-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  background: rgba(239,68,68,0.1);
+  color: #f87171;
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.sidebar-logout-btn:hover {
+  background: rgba(239,68,68,0.18);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+.main-content {
+  background: var(--surface) !important;
+}
+
+/* ============================================================
+   SAAS PAGE HEADER  — gradient hero banner
+   ============================================================ */
+.saas-page-header {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #312e81 0%, #4338ca 50%, #6366f1 100%);
+  box-shadow: 0 8px 32px rgba(79,70,229,0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.saas-page-header::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+.saas-page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: 40%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+.saas-page-header-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.25rem;
+  line-height: 1.1;
+}
+
+.saas-page-header-sub {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+  margin: 0;
+}
+
+.saas-page-header-meta {
+  text-align: right;
+  color: rgba(255,255,255,0.8);
+}
+
+.saas-page-header-time {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.saas-page-header-date {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   STAT CARDS  — premium glassmorphism
+   ============================================================ */
+.saas-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.saas-stat-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: all 0.22s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.saas-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.saas-stat-card.blue::before   { background: linear-gradient(90deg, #6366f1, #818cf8); }
+.saas-stat-card.green::before  { background: linear-gradient(90deg, #10b981, #34d399); }
+.saas-stat-card.amber::before  { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.saas-stat-card.red::before    { background: linear-gradient(90deg, #ef4444, #f87171); }
+.saas-stat-card.purple::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+.saas-stat-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.saas-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  font-size: 0;
+}
+
+.saas-stat-card.blue   .saas-stat-icon { background: #eef2ff; color: #4f46e5; }
+.saas-stat-card.green  .saas-stat-icon { background: #ecfdf5; color: #059669; }
+.saas-stat-card.amber  .saas-stat-icon { background: #fffbeb; color: #d97706; }
+.saas-stat-card.red    .saas-stat-icon { background: #fef2f2; color: #dc2626; }
+.saas-stat-card.purple .saas-stat-icon { background: #f5f3ff; color: #7c3aed; }
+
+.saas-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.saas-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.saas-stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.saas-stat-trend.up   { background: #ecfdf5; color: #059669; }
+.saas-stat-trend.down { background: #fef2f2; color: #dc2626; }
+.saas-stat-trend.flat { background: #f1f5f9; color: #64748b; }
+
+/* ============================================================
+   CHART / DATA CARDS
+   ============================================================ */
+.saas-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.saas-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.saas-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.saas-card-title {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.saas-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.saas-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saas-card-body {
+  padding: 1.5rem;
+}
+
+/* ============================================================
+   CHARTS GRID
+   ============================================================ */
+.saas-charts-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 1100px) {
+  .saas-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   TABLE  — polished
+   ============================================================ */
+.saas-table-container {
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.saas-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface-card);
+}
+
+.data-table th {
+  background: #f8fafc;
+  padding: 0.875rem 1.25rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--text-muted) !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.875rem 1.25rem !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  font-size: 0.875rem !important;
+  color: var(--text-secondary) !important;
+  vertical-align: middle !important;
+}
+
+.data-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.data-table tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.saas-search-bar {
+  position: relative;
+  flex: 1;
+  max-width: 360px;
+}
+
+.saas-search-bar input {
+  width: 100%;
+  padding: 0.625rem 1rem 0.625rem 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+}
+
+.saas-search-bar input:focus {
+  border-color: var(--brand-400);
+  background: var(--surface-card);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+.saas-search-bar-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* ============================================================
+   BUTTONS  — SaaS
+   ============================================================ */
+.btn-saas-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+
+.btn-saas-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-brand);
+}
+
+.btn-saas-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-saas-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: #fff;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+
+.btn-saas-outline:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.btn-saas-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-btn);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-saas-danger:hover {
+  background: #fee2e2;
+}
+
+/* ============================================================
+   FILTER PILL TABS
+   ============================================================ */
+.saas-filter-tabs {
+  display: flex;
+  gap: 0.375rem;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.saas-filter-tab {
+  padding: 0.375rem 0.875rem;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.saas-filter-tab:hover {
+  color: var(--text-secondary);
+  background: rgba(0,0,0,0.04);
+}
+
+.saas-filter-tab.active {
+  background: #fff;
+  color: var(--brand-700);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ============================================================
+   BADGE / STATUS PILLS
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-success { background: #ecfdf5; color: #059669; }
+.badge-error   { background: #fef2f2; color: #dc2626; }
+.badge-warning { background: #fffbeb; color: #d97706; }
+.badge-info    { background: #eef2ff; color: #4f46e5; }
+.badge-neutral { background: #f1f5f9; color: #475569; }
+
+/* ============================================================
+   ACTION BUTTONS in tables
+   ============================================================ */
+.tbl-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.tbl-action-btn:hover { background: var(--surface); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.tbl-action-btn.edit:hover  { border-color: var(--brand-400); color: var(--brand-600); }
+.tbl-action-btn.view:hover  { border-color: #06b6d4; color: #0891b2; }
+.tbl-action-btn.print:hover { border-color: #6b7280; color: #374151; }
+.tbl-action-btn.del:hover   { border-color: #fca5a5; color: #dc2626; background: #fef2f2; }
+
+/* ============================================================
+   ICON CELL
+   ============================================================ */
+.icon-cell {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-cell-blue   { background: #eef2ff; color: #4f46e5; }
+.icon-cell-orange { background: #fff7ed; color: #d97706; }
+.icon-cell-green  { background: #ecfdf5; color: #059669; }
+.icon-cell-slate  { background: #f1f5f9; color: #475569; }
+.icon-cell-purple { background: #f5f3ff; color: #7c3aed; }
+.icon-cell-teal   { background: #f0fdfa; color: #0d9488; }
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.saas-empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.saas-empty-state svg {
+  opacity: 0.35;
+  margin-bottom: 1rem;
+}
+
+.saas-empty-state p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.saas-empty-state span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   DASHBOARD BILLING SECTION
+   ============================================================ */
+.saas-billing-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1100px) {
+  .saas-billing-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PRODUCT CARD (POS)
+   ============================================================ */
+.saas-product-card {
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.saas-product-card:hover {
+  border-color: var(--brand-300);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.12);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   PAYMENT SUMMARY PANEL
+   ============================================================ */
+.saas-payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.875rem;
+}
+
+.saas-payment-row:last-child { border-bottom: none; }
+
+.saas-payment-row .label { color: var(--text-muted); font-weight: 500; }
+.saas-payment-row .value { color: var(--text-primary); font-weight: 600; }
+.saas-payment-row.total .label { color: var(--text-primary); font-weight: 700; font-size: 1rem; }
+.saas-payment-row.total .value { color: #4f46e5; font-weight: 800; font-size: 1.15rem; }
+
+/* ============================================================
+   FILTERS ROW
+   ============================================================ */
+.saas-filters-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.35s ease both;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.6; }
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
