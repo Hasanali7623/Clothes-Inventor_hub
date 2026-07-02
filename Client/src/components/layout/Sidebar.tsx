@@ -15,6 +15,7 @@ import {
   LogOut,
   ShoppingCart,
   Boxes,
+  AlertTriangle,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -22,7 +23,7 @@ const menuGroups = [
   {
     title: 'Overview',
     items: [
-      { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
+      { icon: LayoutDashboard, label: 'Dashboard', path: '/?tab=analytics' },
     ]
   },
   {
@@ -32,13 +33,14 @@ const menuGroups = [
       { icon: Folder,    label: 'Categories',       path: '/categories' },
       { icon: Folders,   label: 'Sub Categories',   path: '/sub-categories' },
       { icon: Tag,       label: 'Brands',           path: '/brands' },
-      { icon: Boxes,     label: 'Stock Management', path: '/stock' },
+      { icon: Boxes,          label: 'Stock Management', path: '/stock'         },
+      { icon: AlertTriangle,   label: 'Low Stock Alert',  path: '/low-stock'     },
     ]
   },
   {
     title: 'Sales & Records',
     items: [
-      { icon: ShoppingCart, label: 'POS Billing',     path: '/' },
+      { icon: ShoppingCart, label: 'POS Billing',     path: '/?tab=pos' },
       { icon: FileText,     label: 'Invoices',         path: '/invoices' },
       { icon: Printer,      label: 'Print Barcode',    path: '/barcode' },
       { icon: TrendingUp,   label: 'Reports',          path: '/reports' },
@@ -59,45 +61,47 @@ const Sidebar: React.FC = () => {
     <aside
       className="sidebar"
       style={{
-        backgroundColor: '#0f172a',
-        borderRight: 'none',
-        width: '268px',
+        background: 'var(--surface-card)',
+        borderRight: '1px solid var(--border)',
+        width: '272px',
         display: 'flex',
         flexDirection: 'column',
         height: '100vh',
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        boxShadow: '4px 0 30px rgba(0,0,0,0.2)',
+        boxShadow: 'none',
         flexShrink: 0,
+        transition: 'background 0.3s ease, border-color 0.3s ease',
       }}
     >
       {/* ── Logo area ── */}
       <div style={{
         padding: '1.75rem 1.5rem 1.5rem',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        borderBottom: '1px solid var(--border)',
         display: 'flex',
         alignItems: 'center',
         gap: '0.875rem',
       }}>
         <div style={{
-          width: 42, height: 42,
-          borderRadius: 12,
+          width: 44, height: 44,
+          borderRadius: 14,
           background: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           color: '#fff',
-          boxShadow: '0 4px 14px rgba(99,102,241,0.4)',
+          boxShadow: '0 8px 16px rgba(99,102,241,0.3)',
+          border: '1px solid rgba(255,255,255,0.1)',
           flexShrink: 0,
         }}>
-          <ShieldCheck size={22} strokeWidth={2.5} />
+          <ShieldCheck size={24} strokeWidth={2.5} />
         </div>
         <div>
           <div style={{
-            fontSize: '1.1rem', fontWeight: 800, color: '#fff',
+            fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)',
             letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0,
           }}>ClothesInv</div>
           <div style={{
-            fontSize: '0.63rem', color: 'rgba(148,163,184,0.65)',
+            fontSize: '0.63rem', color: 'var(--text-muted)',
             fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.09em',
             marginTop: 1,
           }}>Pro Enterprise</div>
@@ -116,9 +120,10 @@ const Sidebar: React.FC = () => {
           <div key={gi} style={{ marginBottom: '0.25rem' }}>
             <div style={{
               fontSize: '0.62rem', fontWeight: 700,
-              color: 'rgba(148,163,184,0.45)',
+              color: 'var(--text-muted)',
               textTransform: 'uppercase', letterSpacing: '0.1em',
               padding: '1rem 0.5rem 0.4rem',
+              opacity: 0.6,
             }}>{group.title}</div>
 
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -126,43 +131,58 @@ const Sidebar: React.FC = () => {
                 <li key={idx}>
                   <NavLink
                     to={item.path}
-                    end={item.path === '/'}
-                    className={({ isActive }) => `nav-link${isActive ? ' nav-link-active' : ''}`}
-                    style={({ isActive }) => ({
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.75rem',
-                      padding: '0.6rem 0.875rem',
-                      borderRadius: '10px',
-                      fontSize: '0.875rem',
-                      fontWeight: isActive ? 600 : 500,
-                      textDecoration: 'none',
-                      transition: 'all 0.18s ease',
-                      color: isActive ? '#fff' : 'rgba(148,163,184,0.85)',
-                      background: isActive ? 'rgba(99,102,241,0.2)' : 'transparent',
-                      border: `1px solid ${isActive ? 'rgba(99,102,241,0.35)' : 'transparent'}`,
-                    })}
+                    className={({ isActive }) => {
+                      const currentSearch = window.location.search;
+                      const targetSearch = item.path.includes('?') ? item.path.split('?')[1] : '';
+                      const isTabMatch = targetSearch ? currentSearch.includes(targetSearch) : !currentSearch;
+                      return `nav-link${(isActive && isTabMatch) ? ' nav-link-active' : ''}`;
+                    }}
+                    style={({ isActive }) => {
+                      const currentSearch = window.location.search;
+                      const targetSearch = item.path.includes('?') ? item.path.split('?')[1] : '';
+                      const isMatch = isActive && (targetSearch ? currentSearch.includes(targetSearch) : !currentSearch);
+                      return {
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                        padding: '0.6rem 0.875rem',
+                        borderRadius: '10px',
+                        fontSize: '0.875rem',
+                        fontWeight: isMatch ? 600 : 500,
+                        textDecoration: 'none',
+                        transition: 'all 0.18s ease',
+                        color: isMatch ? '#6366f1' : 'var(--text-secondary)',
+                        background: isMatch ? 'rgba(99,102,241,0.1)' : 'transparent',
+                        border: `1px solid ${isMatch ? 'rgba(99,102,241,0.2)' : 'transparent'}`,
+                      };
+                    }}
                   >
-                    {({ isActive }) => (
-                      <>
-                        <item.icon
-                          size={17}
-                          style={{
-                            color: isActive ? '#818cf8' : 'rgba(148,163,184,0.6)',
-                            flexShrink: 0,
-                            transition: 'color 0.18s ease',
-                          }}
-                        />
-                        <span style={{ flex: 1 }}>{item.label}</span>
-                        {isActive && (
-                          <div style={{
-                            width: 6, height: 6, borderRadius: '50%',
-                            background: '#6366f1',
-                            boxShadow: '0 0 6px rgba(99,102,241,0.6)',
-                          }} />
-                        )}
-                      </>
-                    )}
+                    {({ isActive }) => {
+                      const currentSearch = window.location.search;
+                      const targetSearch = item.path.includes('?') ? item.path.split('?')[1] : '';
+                      const isMatch = isActive && (targetSearch ? currentSearch.includes(targetSearch) : !currentSearch);
+                      return (
+                        <>
+                          <item.icon
+                            size={18}
+                            strokeWidth={isMatch ? 2.5 : 2}
+                            style={{
+                              color: isMatch ? '#6366f1' : 'var(--text-muted)',
+                              flexShrink: 0,
+                              transition: 'all 0.18s ease',
+                            }}
+                          />
+                          <span style={{ flex: 1 }}>{item.label}</span>
+                          {isMatch && (
+                            <div style={{
+                              width: 6, height: 6, borderRadius: '50%',
+                              background: '#6366f1',
+                              boxShadow: '0 0 6px rgba(99,102,241,0.6)',
+                            }} />
+                          )}
+                        </>
+                      );
+                    }}
                   </NavLink>
                 </li>
               ))}
@@ -174,26 +194,27 @@ const Sidebar: React.FC = () => {
       {/* ── Divider + User ── */}
       <div style={{
         padding: '1rem 0.875rem 1.25rem',
-        borderTop: '1px solid rgba(255,255,255,0.06)',
+        borderTop: '1px solid var(--border)',
       }}>
         {/* User badge */}
         <div style={{
-          display: 'flex', alignItems: 'center', gap: '0.75rem',
-          padding: '0.625rem 0.875rem',
-          background: 'rgba(255,255,255,0.04)',
-          borderRadius: 10,
-          marginBottom: '0.625rem',
-          border: '1px solid rgba(255,255,255,0.06)',
+          display: 'flex', alignItems: 'center', gap: '0.875rem',
+          padding: '0.875rem',
+          background: 'var(--surface)',
+          borderRadius: 14,
+          marginBottom: '1rem',
+          border: '1px solid var(--border)',
         }}>
           <div style={{
-            width: 32, height: 32, borderRadius: '50%',
+            width: 36, height: 36, borderRadius: '10px',
             background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#fff', fontSize: '0.75rem', fontWeight: 700, flexShrink: 0,
+            color: '#fff', fontSize: '0.85rem', fontWeight: 700, flexShrink: 0,
+            boxShadow: '0 4px 10px rgba(99,102,241,0.2)',
           }}>A</div>
           <div style={{ overflow: 'hidden' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#fff', lineHeight: 1.2 }}>Admin User</div>
-            <div style={{ fontSize: '0.68rem', color: 'rgba(148,163,184,0.6)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>admin@clothesinv.com</div>
+            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2 }}>Admin User</div>
+            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>admin@clothesinv.com</div>
           </div>
         </div>
 
@@ -201,13 +222,26 @@ const Sidebar: React.FC = () => {
         <button
           onClick={logout}
           className="sidebar-logout-btn"
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            padding: '0.75rem 0.875rem',
+            background: '#fff1f2',
+            border: '1px solid #fecaca',
+            borderRadius: '10px',
+            color: '#e11d48',
+            fontSize: '0.875rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+            transition: 'all 0.2s ease',
+          }}
           onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(239,68,68,0.18)';
-            e.currentTarget.style.transform = 'translateY(-1px)';
+            e.currentTarget.style.background = '#ffe4e6';
           }}
           onMouseLeave={e => {
-            e.currentTarget.style.background = 'rgba(239,68,68,0.1)';
-            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.background = '#fff1f2';
           }}
         >
           <LogOut size={16} />

@@ -15,6 +15,7 @@ import Reports from './pages/Reports';
 import Barcode from './pages/Barcode';
 import SubCategories from './pages/SubCategories';
 import Users from './pages/Users';
+import LowStock from './pages/LowStock';
 import PageNotFound from './pages/PageNotFound';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -42,6 +43,7 @@ const AppRoutes: React.FC = () => {
         <Route path="reports" element={<Reports />} />
         <Route path="barcode" element={<Barcode />} />
         <Route path="users" element={<Users />} />
+        <Route path="low-stock" element={<LowStock />} />
         <Route path="*" element={<PageNotFound />} />
       </Route>
     </Routes>

@@ -1,0 +1,300 @@
+/* ============================================================
+   PREMIUM PAGES — Shared Design System
+   ============================================================ */
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Page Shell ── */
+.page-shell {
+  width: 100%;
+  min-height: 100%;
+  background: var(--surface);
+  color: var(--text-primary);
+  position: relative;
+  font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+}
+
+/* ── Ambient glow blobs ── */
+.page-blob-tl {
+  position: fixed; top: -8%; left: -8%;
+  width: 36%; height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
+  pointer-events: none; z-index: 0; filter: blur(60px);
+}
+.page-blob-br {
+  position: fixed; bottom: -8%; right: -8%;
+  width: 36%; height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+  pointer-events: none; z-index: 0; filter: blur(60px);
+}
+.page-inner {
+  position: relative; z-index: 1;
+  padding: 1.75rem 2.5rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+/* ── Premium Page Header ── */
+.prem-header {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-radius: 22px;
+  padding: 2rem 2.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+  box-shadow: 0 8px 32px rgba(79,70,229,0.28);
+  position: relative; overflow: hidden;
+}
+.prem-header::before {
+  content: '';
+  position: absolute; top: -40%; right: -10%;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  pointer-events: none;
+}
+.prem-header::after {
+  content: '';
+  position: absolute; bottom: -60%; left: 5%;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.prem-header-eyebrow {
+  font-size: 0.68rem; font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase; letter-spacing: 0.14em;
+  margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.prem-header-dot {
+  display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+}
+.prem-header-title {
+  font-size: 2rem; font-weight: 800;
+  color: #fff; margin: 0; letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.prem-header-sub {
+  font-size: 0.875rem; color: rgba(255,255,255,0.65);
+  margin-top: 0.3rem; font-weight: 400;
+}
+.prem-header-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+/* ── Stat mini-chips in header ── */
+.prem-stat-chip {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+  min-width: 90px;
+}
+.prem-stat-chip-value {
+  font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1;
+}
+.prem-stat-chip-label {
+  font-size: 0.65rem; color: rgba(255,255,255,0.55);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px;
+  font-weight: 600;
+}
+
+/* ── Controls Bar ── */
+.prem-controls {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* ── Premium Search ── */
+.prem-search {
+  flex: 1; min-width: 240px;
+  position: relative;
+}
+.prem-search-icon {
+  position: absolute; left: 1rem; top: 50%;
+  transform: translateY(-50%); color: var(--text-muted);
+  pointer-events: none;
+}
+.prem-search input {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+.prem-search input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* ── Filter pills ── */
+.prem-filter-pills {
+  display: flex; gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+}
+.prem-pill {
+  padding: 0.35rem 0.875rem;
+  border-radius: 9px;
+  font-size: 0.78rem; font-weight: 600;
+  border: none; cursor: pointer;
+  transition: all 0.2s;
+  background: transparent; color: var(--text-muted);
+}
+.prem-pill.active {
+  background: var(--surface-card);
+  color: #6366f1;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.prem-pill:hover:not(.active) { color: var(--text-primary); }
+
+/* ── Premium Table Card ── */
+.prem-table-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.prem-table {
+  width: 100%; border-collapse: collapse;
+}
+.prem-table thead tr {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.prem-table th {
+  padding: 0.875rem 1.25rem;
+  font-size: 0.72rem; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  text-align: left; white-space: nowrap;
+}
+.prem-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.875rem; color: var(--text-secondary);
+  vertical-align: middle;
+}
+.prem-table tbody tr {
+  transition: background 0.15s;
+}
+.prem-table tbody tr:hover { background: var(--surface) !important; }
+.prem-table tbody tr:last-child td { border-bottom: none; }
+
+/* ── Table action buttons ── */
+.prem-action-btn {
+  padding: 7px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer; transition: all 0.2s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.prem-action-btn:hover { background: var(--surface-card); color: var(--text-primary); }
+.prem-action-btn.edit:hover { border-color: #6366f1; color: #6366f1; background: rgba(99,102,241,0.08); }
+.prem-action-btn.del:hover  { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.08); }
+.prem-action-btn.view:hover { border-color: #10b981; color: #10b981; background: rgba(16,185,129,0.08); }
+.prem-action-btn.print:hover{ border-color: #3b82f6; color: #3b82f6; background: rgba(59,130,246,0.08); }
+
+/* ── Badge pills ── */
+.prem-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 700;
+  white-space: nowrap;
+}
+.prem-badge.success { background: rgba(16,185,129,0.12); color: #10b981; }
+.prem-badge.error   { background: rgba(239,68,68,0.12);  color: #ef4444; }
+.prem-badge.warning { background: rgba(245,158,11,0.12); color: #f59e0b; }
+.prem-badge.info    { background: rgba(99,102,241,0.12); color: #6366f1; }
+.prem-badge.neutral { background: rgba(100,116,139,0.12);color: #64748b; }
+
+/* ── Icon avatar cells ── */
+.prem-icon {
+  width: 38px; height: 38px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.prem-icon.indigo  { background: rgba(99,102,241,0.12); color: #6366f1; }
+.prem-icon.emerald { background: rgba(16,185,129,0.12); color: #10b981; }
+.prem-icon.amber   { background: rgba(245,158,11,0.12); color: #f59e0b; }
+.prem-icon.red     { background: rgba(239,68,68,0.12);  color: #ef4444; }
+.prem-icon.purple  { background: rgba(139,92,246,0.12); color: #8b5cf6; }
+.prem-icon.slate   { background: rgba(100,116,139,0.12);color: #64748b; }
+.prem-icon.teal    { background: rgba(20,184,166,0.12); color: #14b8a6; }
+
+/* ── Empty state ── */
+.prem-empty {
+  padding: 4rem 2rem; text-align: center; color: var(--text-muted);
+}
+.prem-empty svg { opacity: 0.2; margin-bottom: 1rem; }
+.prem-empty p { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+.prem-empty span { font-size: 0.8rem; }
+
+/* ── Select / input in prem context ── */
+.prem-select {
+  padding: 0.6rem 1rem; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-primary);
+  font-size: 0.875rem; cursor: pointer; transition: all 0.2s;
+}
+.prem-select:focus {
+  outline: none; border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* ── Premium Add Button ── */
+.prem-btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px; color: #fff;
+  font-size: 0.875rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; backdrop-filter: blur(4px);
+}
+.prem-btn-primary:hover {
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transform: translateY(-1px);
+}
+
+/* ── Monospace slug chip ── */
+.prem-slug {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.75rem; color: var(--text-muted);
+  background: var(--surface); padding: 2px 8px;
+  border-radius: 6px; border: 1px solid var(--border-soft);
+}
+
+/* ── Product image cell ── */
+.prem-product-thumb {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
+  display: flex; align-items: center; justify-content: center;
+  color: #6366f1; flex-shrink: 0;
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 768px) {
+  .page-inner { padding: 1rem; }
+  .prem-header { border-radius: 16px; padding: 1.5rem; }
+  .prem-header-title { font-size: 1.5rem; }
+  .prem-stat-chip { display: none; }
+}

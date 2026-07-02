@@ -3,3 +3,8 @@
 @import './styles/layout.css';
 @import './styles/pages.css';
 @import './styles/saas-theme.css';
+@import './styles/premium-pages.css';
+
+/* @tailwind base; removed to prevent preflight from breaking legacy inputs */
+@tailwind components;
+@tailwind utilities;

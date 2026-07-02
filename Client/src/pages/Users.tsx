@@ -202,7 +202,12 @@ const Users: React.FC = () => {
   }
 
   return (
-    <div className="page users-page">
+    <div className="w-full relative overflow-hidden font-sans" style={{ backgroundColor: 'var(--surface)', color: 'var(--text-primary)' }}>
+      {/* Background decorations */}
+      <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-500/20 blur-[120px] pointer-events-none z-0" />
+      <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-500/20 blur-[120px] pointer-events-none z-0" />
+      
+      <div className="relative z-10 p-6 sm:p-10 w-full">
       {/* Modern Card Header */}
       <div className="users-header-card futuristic-card" style={{marginBottom:'2rem'}}>
         <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'2em'}}>
@@ -260,12 +265,12 @@ const Users: React.FC = () => {
         <div className="users-table-card futuristic-card" style={{overflow:'hidden'}}>
           <table className="users-table futuristic-table" style={{fontSize:'1rem'}}>
             <thead>
-              <tr style={{background:'#f3f6fa'}}>
-                <th style={{padding:'1em', fontWeight:700, color:'#1e293b', textAlign:'left'}}>User</th>
-                <th style={{padding:'1em', fontWeight:700, color:'#1e293b', textAlign:'left'}}>Phone</th>
-                <th style={{padding:'1em', fontWeight:700, color:'#1e293b', textAlign:'left'}}>Status</th>
-                <th style={{padding:'1em', fontWeight:700, color:'#1e293b', textAlign:'left'}}>Created</th>
-                <th style={{padding:'1em', fontWeight:700, color:'#1e293b', textAlign:'left'}}>Actions</th>
+              <tr style={{background:'var(--surface)'}}>
+                <th style={{padding:'1em', fontWeight:700, color:'var(--text-muted)', textAlign:'left'}}>User</th>
+                <th style={{padding:'1em', fontWeight:700, color:'var(--text-muted)', textAlign:'left'}}>Phone</th>
+                <th style={{padding:'1em', fontWeight:700, color:'var(--text-muted)', textAlign:'left'}}>Status</th>
+                <th style={{padding:'1em', fontWeight:700, color:'var(--text-muted)', textAlign:'left'}}>Created</th>
+                <th style={{padding:'1em', fontWeight:700, color:'var(--text-muted)', textAlign:'left'}}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -286,27 +291,27 @@ const Users: React.FC = () => {
                         width: '40px', 
                         height: '40px', 
                         borderRadius: '12px', 
-                        background: '#eff6ff', 
+                        background: 'rgba(99,102,241,0.1)', 
                         display: 'flex', 
                         alignItems: 'center', 
                         justifyContent: 'center', 
-                        color: '#2563eb',
+                        color: 'var(--brand-500)',
                         fontWeight: 700,
                         fontSize: '0.85rem',
-                        boxShadow: '0 2px 4px rgba(37,99,235,0.1)'
+                        boxShadow: '0 2px 4px rgba(99,102,241,0.15)'
                       }}>
                         {user.name ? user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2) : <UserCircle size={24} />}
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span className="users-name" style={{ fontWeight: 700, color: '#1e293b' }}>{user.name}</span>
+                        <span className="users-name" style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{user.name}</span>
                         {user.id === currentUser?.id && (
-                          <span style={{ fontSize: '0.65rem', color: '#2563eb', fontWeight: 700, textTransform: 'uppercase' }}>You</span>
+                          <span style={{ fontSize: '0.65rem', color: 'var(--brand-500)', fontWeight: 700, textTransform: 'uppercase' }}>You</span>
                         )}
                       </div>
                     </div>
                   </td>
                   <td style={{padding:'1rem'}}>
-                    <span style={{ color: '#475569', fontWeight: 500 }}>{user.phone}</span>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>{user.phone}</span>
                   </td>
                   <td style={{padding:'1rem'}}>
                     <span className={`status-badge users-status-badge status-${user.status}`} style={{
@@ -317,15 +322,15 @@ const Users: React.FC = () => {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      background: user.status === 'active' ? '#f0fdf4' : '#fef2f2',
-                      color: user.status === 'active' ? '#16a34a' : '#dc2626'
+                      background: user.status === 'active' ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)',
+                      color: user.status === 'active' ? '#34d399' : '#f87171'
                     }}>
                       {user.status === 'active' ? <CheckCircle size={14} /> : <XCircle size={14} />}
                       {user.status.charAt(0).toUpperCase() + user.status.slice(1)}
                     </span>
                   </td>
                   <td style={{padding:'1rem'}}>
-                    <span style={{ color: '#64748b', fontSize: '0.875rem' }}>
+                    <span style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
                       {user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-'}
                     </span>
                   </td>
@@ -521,6 +526,7 @@ const Users: React.FC = () => {
           </div>
         </div>
       </Modal>
+      </div>
     </div>
   );
 };

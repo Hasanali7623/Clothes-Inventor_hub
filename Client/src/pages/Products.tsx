@@ -461,7 +461,12 @@ const Products: React.FC = () => {
   const isModalVisible = isAddModalOpen || isEditMode || isVariantEditMode;
 
   return (
-    <div className="page products-page">
+    <div className="w-full relative overflow-hidden font-sans" style={{ backgroundColor: 'var(--surface)', color: 'var(--text-primary)' }}>
+      {/* Background decorations */}
+      <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-500/20 blur-[120px] pointer-events-none z-0" />
+      <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-500/20 blur-[120px] pointer-events-none z-0" />
+      
+      <div className="relative z-10 p-6 sm:p-10 w-full">
       <div className="products-header-card" style={{ 
         marginBottom: '2rem', 
         background: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)', 
@@ -667,8 +672,8 @@ const Products: React.FC = () => {
                       </div>
                     </td>
                     <td style={{ padding: '1.25rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 900, fontSize: '1.1rem', color: '#1e293b' }}>
-                        <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>From</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 900, fontSize: '1.1rem', color: 'var(--text-primary)' }}>
+                        <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>From</span>
                         ₹{getLowestPrice(product.variants).toLocaleString()}
                       </div>
                     </td>
@@ -697,8 +702,8 @@ const Products: React.FC = () => {
                             <div key={variant.id} style={{ background: 'var(--surface-card)', padding: '1.25rem', borderRadius: '20px', border: '1px solid var(--border)', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
                                 <div style={{ display: 'flex', gap: '6px' }}>
-                                  <span style={{ padding: '4px 10px', background: '#f1f5f9', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 800, color: '#475569' }}>{variant.size}</span>
-                                  <span style={{ padding: '4px 10px', background: '#f1f5f9', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 800, color: '#475569' }}>{variant.color}</span>
+                                  <span style={{ padding: '4px 10px', background: 'var(--surface)', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>{variant.size}</span>
+                                  <span style={{ padding: '4px 10px', background: 'var(--surface)', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>{variant.color}</span>
                                 </div>
                                 <div style={{ display: 'flex', gap: '4px' }}>
                                   <button onClick={() => handleEditVariant(product, product.variants.findIndex(v => v.id === variant.id))} style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}><Edit size={14} /></button>
@@ -706,7 +711,7 @@ const Products: React.FC = () => {
                                 </div>
                               </div>
                               <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--text-primary)', marginBottom: '4px' }}>₹{variant.price.toLocaleString()}</div>
-                              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: variant.stock_qty <= 5 ? '#ef4444' : '#64748b' }}>Stock: {variant.stock_qty} Units</div>
+                              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: variant.stock_qty <= 5 ? '#ef4444' : 'var(--text-muted)' }}>Stock: {variant.stock_qty} Units</div>
                             </div>
                           ))}
                         </div>
@@ -920,6 +925,7 @@ const Products: React.FC = () => {
           </div>
         </Modal>
       )}
+      </div>
     </div>
   );
 };
